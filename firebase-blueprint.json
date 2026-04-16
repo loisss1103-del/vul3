@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "photoURL": { "type": "string", "description": "User's avatar URL" },
+        "email": { "type": "string", "description": "User's email" },
+        "grade": { "type": "string", "description": "Student's grade level" },
+        "school": { "type": "string", "description": "Student's school name" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Podcast": {
+      "title": "Podcast",
+      "description": "Podcast episode information",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Episode title" },
+        "description": { "type": "string", "description": "Episode description" },
+        "audioUrl": { "type": "string", "description": "URL to the audio file" },
+        "authorUid": { "type": "string", "description": "UID of the student who uploaded it" },
+        "authorName": { "type": "string", "description": "Name of the student" },
+        "category": { "type": "string", "description": "Category (e.g., Story, Science, News)" },
+        "grade": { "type": "string", "description": "Target grade level" },
+        "duration": { "type": "number", "description": "Duration in seconds" },
+        "likesCount": { "type": "number", "description": "Number of likes" },
+        "commentsCount": { "type": "number", "description": "Number of comments" },
+        "seriesId": { "type": "string", "description": "ID of the series this podcast belongs to" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "audioUrl", "authorUid", "authorName", "createdAt"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "A collection of podcast episodes",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Series title" },
+        "description": { "type": "string", "description": "Series description" },
+        "authorUid": { "type": "string", "description": "UID of the creator" },
+        "authorName": { "type": "string", "description": "Name of the creator" },
+        "coverUrl": { "type": "string", "description": "Cover image URL" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "authorUid", "authorName", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comments on podcasts",
+      "type": "object",
+      "properties": {
+        "podcastId": { "type": "string", "description": "ID of the podcast" },
+        "authorUid": { "type": "string", "description": "UID of the commenter" },
+        "authorName": { "type": "string", "description": "Name of the commenter" },
+        "authorPhotoURL": { "type": "string", "description": "Avatar URL of the commenter" },
+        "content": { "type": "string", "description": "Comment text" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["podcastId", "authorUid", "authorName", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/podcasts/{podcastId}": {
+      "schema": "Podcast",
+      "description": "Podcast episodes"
+    },
+    "/series/{seriesId}": {
+      "schema": "Series",
+      "description": "Podcast series"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "User comments"
+    }
+  }
+}
